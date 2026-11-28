@@ -15,6 +15,18 @@ After cross-platform integration, published archives use these deterministic nam
 > **Legacy v0.2.0 Windows build:** `MDFlux_<version>_portable.zip` (Lite-style provisioning,
 > pre-frozen naming). Treat it as a Windows Lite-class build.
 
+Windows Full also ships as `MDFlux_<version>_windows_x64_full-setup.exe`. Run the
+installer for a per-user installation. The ZIP is the portable download. Both
+contain the same application and Full runtime. The installer downloads WebView2
+if it is missing.
+
+To build both Windows Full formats locally, run
+`pwsh -File scripts/make-portable-full.ps1 -Installer`. The release workflows
+check the portable ZIP, install the setup executable on the Windows runner, and
+check first launch, restart, and resource resolution in the installed payload.
+The installer is included in the release checksums, provenance, and the
+`installers` field in the release manifest.
+
 ## Archive layout (frozen)
 
 **Windows**
