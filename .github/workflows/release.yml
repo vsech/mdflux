@@ -246,16 +246,7 @@ jobs:
           "value=$version" >> $env:GITHUB_OUTPUT
           git rev-parse HEAD > dist/source-commit.txt
           uv python install 3.12
-          pwsh -File scripts/make-portable-full.ps1 -Installer
-      - name: Verify Windows Full archive
-        shell: pwsh
-        run: |
-          $archive = "dist/MDFlux_${{ steps.version.outputs.value }}_windows_x64_full.zip"
-          if (-not (Test-Path -LiteralPath $archive)) { throw "Expected archive not found: $archive" }
-          $output = python -m tools.release --archive "$archive" --platform windows-x64 --edition full --app-smoke --json-out dist/verification-windows-x64-full.json 2>&1
-          $status = $LASTEXITCODE
-          $output | Tee-Object -FilePath dist/verification-windows-x64-full.txt
-          if ($status -ne 0) { exit $status }
+          pwsh -File scripts/make-portable-full.ps1 -Installer -VerifyArchive
       - name: Install and verify Windows Full
         shell: pwsh
         run: |

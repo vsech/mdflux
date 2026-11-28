@@ -88,8 +88,9 @@ function Test-WindowsPortableArchive {
         if ($Edition -eq "lite") {
             if (Test-Path -LiteralPath $runtime) { throw "Lite archive unexpectedly contains resources\\runtime" }
         } else {
-            $python = Join-Path $runtime "python.exe"
-            if (-not (Test-Path -LiteralPath $python)) { throw "Full archive is missing resources\\runtime\\python.exe" }
+            $python = Join-Path $runtime "mdflux-sidecar.exe"
+            if (-not (Test-Path -LiteralPath $python)) { $python = Join-Path $runtime "python.exe" }
+            if (-not (Test-Path -LiteralPath $python)) { throw "Full archive is missing its bundled sidecar runtime." }
             Invoke-PackagedSidecarHealth -Python $python -SidecarDirectory (Join-Path $resources "sidecar")
         }
     } finally {
